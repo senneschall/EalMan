@@ -601,9 +601,9 @@ int32_t EalMan::ReadGemaChunk(
         if (ReadArrayData(file, nrSrcs, m_data->gemaSrcIDs, bytesRead) != toInt(EalError::OK)) { return toInt(EalError::FileInvalid); } // Source IDs
         if (ReadArrayData(file, nrSrcs, m_data->gemaSources, bytesRead) != toInt(EalError::OK)) { return toInt(EalError::FileInvalid); } // Source Pos
     }
-    if (!(nrEnvs > 0   && ReadArrayData(file, nrEnvs, m_data->gemaEnvIDs, bytesRead)  == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // Env IDs
-    if (!(nrEnvs > 0   && ReadArrayData(file, nrEnvs, m_data->gemaDiffraction, bytesRead) == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // Diffraction
-    if (!(envMatrixSize > 1 && ReadArrayData(file, envMatrixSize, m_data->gemaEnvironmentMatrix, bytesRead)  == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // Environment Matrix
+    if (!(ReadArrayData(file, nrEnvs, m_data->gemaEnvIDs, bytesRead)  == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // Env IDs
+    if (!(ReadArrayData(file, nrEnvs, m_data->gemaDiffraction, bytesRead) == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // Diffraction
+    if (!(envMatrixSize > 0 && ReadArrayData(file, envMatrixSize, m_data->gemaEnvironmentMatrix, bytesRead)  == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // Environment Matrix
     if (!(nrPlanes > 0 && ReadArrayData(file, nrPlanes, m_data->gemaBSPinnerNodes, bytesRead)  == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // BSP inner tree
     if (!(nrLeaves > 0 && ReadArrayData(file, nrLeaves, m_data->gemaBSPouterNodes, bytesRead)  == toInt(EalError::OK))) { return toInt(EalError::FileInvalid); } // BSP outer tree
 
@@ -1605,8 +1605,7 @@ int32_t EalMan::GetSourceDynamicAttributes(
     if (m_empty) { return toInt(EalError::InstanceNotFound); }
     /* int32_t length = static_cast<int32_t>(m_data->geoNames.size()); */ // UT .eal files only have 1 geometry, so skip this
     /* if (geomID < 0 || geomID >= length ) { return toInt(EalError::IdNotFound); } */
-    if (geomID != 0
-            || m_data->gemaNrEnvIDs == 0)
+    if (geomID != 0)
     { return toInt(EalError::IdNotFound); }
 
     if (!std::isfinite(srcPos.fX) || srcPos.fX < -32768.0f || srcPos.fX > +32768.0f
