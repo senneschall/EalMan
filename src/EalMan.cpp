@@ -1311,25 +1311,25 @@ int32_t EalMan::ParseDataSet(
             if (chunk.Equals(FourCC::GDFM))
             {
                 if (EalGlobals(file, FourCC::GDFM, bytesRead) != toInt(EalError::OK)) { return toInt(EalError::FileInvalid); };
-                reqFourCC.set(static_cast<uint32_t>(FourCCreq::GDFM));
+                //reqFourCC.set(static_cast<uint32_t>(FourCCreq::GDFM));
                 continue;
             }
             if (chunk.Equals(FourCC::LISA))
             {
                 if (EalGlobals(file, FourCC::LISA, bytesRead) != toInt(EalError::OK)) { return toInt(EalError::FileInvalid); };
-                reqFourCC.set(static_cast<uint32_t>(FourCCreq::LISA));
+                //reqFourCC.set(static_cast<uint32_t>(FourCCreq::LISA));
                 continue;
             }
             if (chunk.Equals(FourCC::DENV))
             {
                 if (EalGlobals(file, FourCC::DENV, bytesRead) != toInt(EalError::OK)) { return toInt(EalError::FileInvalid); };
-                reqFourCC.set(static_cast<uint32_t>(FourCCreq::DENV));
+                //reqFourCC.set(static_cast<uint32_t>(FourCCreq::DENV));
                 continue;
             }
             if (chunk.Equals(FourCC::DSRC))
             {
                 if (EalGlobals(file, FourCC::DSRC, bytesRead) != toInt(EalError::OK)) { return toInt(EalError::FileInvalid); };
-                reqFourCC.set(static_cast<uint32_t>(FourCCreq::DSRC));
+                //reqFourCC.set(static_cast<uint32_t>(FourCCreq::DSRC));
                 continue;
             }
             if (chunk.Equals(FourCC::DFIL)) { if (EalGlobals(file, FourCC::DFIL, bytesRead) != toInt(EalError::OK)) { return toInt(EalError::FileInvalid); }; continue; }

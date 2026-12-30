@@ -41,10 +41,10 @@ enum class FourCC : uint32_t
 // which FourCCs are required to be parsable
 enum class FourCCreq : uint32_t
 {
-    GDFM,
-    LISA,
-    DENV,
-    DSRC,
+    //GDFM,
+    //LISA,
+    //DENV,
+    //DSRC,
     DMAT,
 
     // envp subchunks

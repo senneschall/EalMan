@@ -112,7 +112,7 @@ namespace LoadDataSet
         TEST(FailingEalFiles, LoadDataSet_MissingRequiredChunk)
         {
             EalMan man;
-            int32_t result = man.LoadDataSet("gdfmMissing.eal", 0);
+            int32_t result = man.LoadDataSet("MATPNamsMissing.eal", 0);
             EXPECT_EQ(result, toInt(EalError::FileInvalid));
         }
 
@@ -333,7 +333,7 @@ namespace LoadDataSetFromMemory
         TEST(FailingEalFiles, LoadDataSet_MissingRequiredChunk)
         {
             EalMan man;
-            std::ifstream file("gdfmMissing.eal", std::ios::binary);
+            std::ifstream file("MATPNamsMissing.eal", std::ios::binary);
             if (file)
             {
                 std::stringstream buffer;
