@@ -10,13 +10,21 @@ class EalData
 {
 public:
     // Global Diffraction Model
-    EAXDiffractionModel gdfm{};
+    EAXDiffractionModel gdfm{-6000, 0.25f, 90};
 
     // Default attributes
-    ListenerAttributes    defListener{};
-    EAXListenerProperties defEnvironment{};
-    SourceAttributes      defSource{};
-    MaterialAttributes    defObstacle{};
+    ListenerAttributes    defListener{1.0f, 1.0f, 1.0f};
+#if EAXMANVERSION == 3
+    EAXListenerProperties defEnvironment{0, 7.5f, 1.0f, -1000, -100, 0, 1.49f, 0.83f, 1.0f, -2602, 0.007f, {0.0f, 0.0f, 0.0f}, 200, 0.011f, {0.0f, 0.0f, 0.0f}, 0.25f, 0.0f, 0.25f, 0.0f, -5.0f, 5000.0f, 250.0f, 0.0f, 63};
+#else
+    EAXListenerProperties defEnvironment{-1000, -100, 0.0f, 1.49f, 0.83f, -2602, 0.007f, 200, 0.011f, 0, 7.5f, 1.0f, -5.0f, 63};
+#endif
+#if EAXMANVERSION == 3
+    SourceAttributes      defSource{{0, 0, 0, 0, 0, 0.0f, 0, 0.25f, 1.5f, 1.0f, 0, 1.0f, 0, 0.0f, 0.0f, 0.0f, 1.0f, 7}, 360, 360, 0, 0.0f, 0.0f, -1.0f, 1.0f, 1000000000.0f, 1, 0};
+#else
+    SourceAttributes      defSource{{0, 0, 0, 0, 0.0f, 0, 0.0f, 0, 0.25f, 0.5f, 0, 1.0f, 7}, 360, 360, 0, 0.0f, 0.0f, -1.0f, 1.0f, 1000000000.0f, 1, 0};
+#endif
+    MaterialAttributes    defObstacle{}; // Creative defaulted to 0xBAADF00D for all fields; let's keep it at zeros instead :)
     //std::array<char, 260> defFile{}; // optional file name only useful for EAGLE editor
     //std::array<char, 260> defExep{}; // optional file name only useful for EAGLE editor
     //std::array<char, 260> defCmds{}; // optional file name only useful for EAGLE editor

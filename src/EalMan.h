@@ -14,7 +14,7 @@ private:
     /* buffered listener position */
     EMPoint                    m_listenerPosition{};
     /* buffered environment the listener position is in */
-    int32_t                    m_listenerEnvIDIndex{};
+    int32_t                    m_listenerEnvIDIndex{static_cast<int32_t>(EMFLAG_IDDEFAULT)};
 
     /* file size in bytes */
     size_t   m_fileSize{};

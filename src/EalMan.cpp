@@ -1357,7 +1357,7 @@ int32_t EalMan::FreeDataSet(
 {
     m_data = std::unique_ptr<EalData>(new EalData());
     m_listenerPosition = {};
-    m_listenerEnvIDIndex= {};
+    m_listenerEnvIDIndex = static_cast<int32_t>(EMFLAG_IDDEFAULT);
     m_fileSize = {};
     m_empty = true;
 
